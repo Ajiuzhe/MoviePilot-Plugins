@@ -3,12 +3,13 @@
     "name": "智能元数据补全",
     "description": "按媒体库或文件夹补齐电影和电视剧分集的标题、简介及分集剧照，保留已有资料。支持试跑、NFO 备份和 Emby 单项刷新。",
     "labels": "媒体库,刮削,Emby",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "icon": "https://raw.githubusercontent.com/jxxghp/MoviePilot-Plugins/main/icons/EpisodeFill.png",
     "author": "formqi",
     "level": 1,
     "system_version": ">=3.3.5,<4",
     "history": {
+      "v1.5.0": "支持按季、集补全，旧队列错峰复查，改进剧照回退、入库检查和缺项统计。",
       "v1.4.0": "修复定时增量检查，新增繁中资料回退、分组重试、配置检测和七天统计。",
       "v1.3.0": "支持整理后延迟补刮、增量分页、按字段补全、失败重试、进度与备份恢复，优先使用 Emby 和 TMDB API。",
       "v1.2.0": "按媒体库或子目录补齐已有 NFO 缺失字段，支持手动试跑、定时检查、备份和单项刷新。"
@@ -309,13 +310,14 @@
     "name": "站点刷流",
     "description": "自动托管多个站点刷流任务，并独立调度、统计与诊断。",
     "labels": "刷流,仪表板",
-    "version": "6.1.11",
+    "version": "6.1.12",
     "icon": "brush-flow.png",
     "author": "jxxghp,InfinityPacer,Seed680",
     "level": 2,
     "release": true,
     "system_version": ">=3.0.0",
     "history": {
+      "v6.1.12": "按合格候选及实际容量缺口只读预演，展示保护原因与近期单位体积贡献。",
       "v6.1.11": "区分跨任务已删除的普通记录与保护记录，严格准入要求订阅别名识别成功。",
       "v6.1.10": "可选严格准入，核验免费窗口、考核证据、下载器快照和在途容量。",
       "v6.1.9": "保护全站考核及未知状态种子，阻止普通和动态清理绕过 H&R 条件。",
@@ -1479,5 +1481,74 @@
     "history": {
       "v1.0.0": "初始版本：电影、完结季、未完结季按勾选搬运到网盘；多 Cron 触发；禁传后缀、秒传预检与周期重试；待重试文件手动上传与终止；入库通知走「插件」消息场景并沿用整理入库模板。"
     }
+  },
+  "WatchedCleanup": {
+    "name": "已看剧集清理",
+    "description": "按存储或在库集数条件，依据 Plex 已看进度管理在订与已完成剧季，清理媒体库文件。",
+    "labels": "订阅,Plex,媒体库,存储,清理",
+    "version": "1.3.2",
+    "icon": "watchedcleanup.png",
+    "author": "zyk1172",
+    "level": 1,
+    "system_version": ">=3.3.1,<4",
+    "history": {
+      "v1.3.2": "区分手动任务未完成与正常无清理结果，补充使用方法、免责声明和做种倡议。",
+      "v1.3.1": "V3 改用宿主公开查询接口与事务更新合同，规范手动操作响应；要求具备安全事务合并的 MoviePilot V3.3.1 及以上。",
+      "v1.3.0": "从 MoviePilot 订阅完成历史和整理记录发现已结束的剧季，勾选后按 Plex 观看进度和整包规则清理媒体库。",
+      "v1.2.9": "收紧首页布局，使用订阅小卡片。执行记录只收录有实际移除或起订集推进的任务，异常交由日志及内部复核处理，并支持早期 V3 与 V2。",
+      "v1.2.8": "按所选 Plex 账号的同季最高已看集推进，越过中间缺集，按 MP 整理记录核对不同文件版本与整包范围。",
+      "v1.2.7": "整理哈希错配时按 MP 已映射的下载器内容路径寻找当前候选，再核对唯一完整种子清单。",
+      "v1.2.6": "种子历史重复时仍可越过已核实缺失的已看分集，待删除视频继续执行整包核验。",
+      "v1.2.5": "修复 Plex 观看历史的媒体库编号查询，并使用已选账号身份匹配观看历史。",
+      "v1.2.4": "核实同账号观看历史后可越过已缺失的库分集；按完整种子清单核对实际源文件，保留无法核实的种子。",
+      "v1.2.3": "通过 MoviePilot 网页端同款媒体识别入口重算缺集，写回前再次核对订阅和下载进度。",
+      "v1.2.2": "在宿主暂时无法重算缺集时复核原订阅进度，区分元数据和媒体库查询失败原因。",
+      "v1.2.1": "按相同哈希核实迁移到其他下载器的种子，仍需核对完整文件清单及本地原件；补充路径映射与整包保留原因。",
+      "v1.2.0": "支持按存储使用率或单个订阅在库集数触发清理，按硬链接识别被覆盖后的当前整理记录，保护含未看集的种子整包，统一只读检查的界面用语，整理首页与设置页并沿用 MoviePilot 的主题和交互动效。",
+      "v1.1.0": "新增手动执行和可清理文件检查，按摘要、状态和分组明细展示清理结果。",
+      "v1.0.1": "增加显式启用和停用按钮，支持搜索并点击订阅小卡片多选。",
+      "v1.0.0": "支持按卷检测、指定 Plex 用户、订阅勾选、可清理文件检查、失败恢复与空间复测。"
+    },
+    "plugin_readme": "https://raw.githubusercontent.com/jxxghp/MoviePilot-Plugins/main/plugins.v3/watchedcleanup/README.md",
+    "release": true
+  },
+  "MultiRatingsRecommend": {
+    "name": "全平台低分保护",
+    "description": "统一接管 MoviePilot 的推荐、搜索、识别结果评分，主评分取 豆瓣 / TMDB 的低分，缺失时依次回退 IMDb、Bangumi。",
+    "labels": "推荐,搜索,TMDB,IMDb,豆瓣,Bangumi,评分",
+    "version": "3.3.1",
+    "icon": "Moviepilot_A.png",
+    "author": "jun9100",
+    "level": 1,
+    "system_version": ">=3.0.0",
+    "history": {
+      "v3.3.1": "将插件数据库时间戳列升级为 BigInteger 以兼容 PostgreSQL；统一豆瓣缓存键截断逻辑避免超长键迁移冲突；改为数据库提交成功后再更新内存缓存；强化 URL 脱敏与递归深度保护。",
+      "v3.3.0": "将豆瓣本地评分缓存与网页未命中冷却状态迁移至 MoviePilot V3 插件自有数据库（单行增量读写与一次性旧数据迁移/回退兼容，保留 IMDb 大文件独立 SQLite 原子重建）。",
+      "v3.2.0": "新增 MoviePilot V3 仪表板、移动端桌面小组件及管理员级 AI Agent 工具。",
+      "v3.1.1": "加固异步事件循环关闭时的异常隔离与清理逻辑。",
+      "v3.1.0": "适配 MoviePilot V3 统一媒体身份、音乐直通保护、AniList/IMDb 来源转换与共享 asyncio 事件循环优化。",
+      "v3.0.0": "新增 MoviePilot V3 专用实现，保留推荐、搜索、详情评分补全及工作流过滤功能。"
+    },
+    "plugin_readme": "https://raw.githubusercontent.com/jxxghp/MoviePilot-Plugins/main/plugins.v3/multiratingsrecommend/README.md",
+    "release": true
+  },
+  "SubtitleAgentBridge": {
+    "name": "Subtitle Agent Bridge",
+    "description": "调用外部 MoviePilot Subtitle Agent 自动检索并下载字幕。",
+    "labels": "字幕,MoviePilot,自动化",
+    "version": "1.2.1",
+    "icon": "Moviepilot_A.png",
+    "author": "jun9100",
+    "level": 1,
+    "system_version": ">=3.0.0",
+    "history": {
+      "v1.2.1": "加固 PostgreSQL 主键长度校验与类级可重入锁默认定义；验证码提交后在锁内重读最新行避免覆盖并发刷新或复活已删除任务；强化 URL 脱敏与递归深度保护。",
+      "v1.2.0": "将手动任务与验证码队列迁移至 MoviePilot V3 插件自有数据库（支持一次性旧数据迁移与回退兼容），补齐并发加锁与 Agent 工具参数脱敏。",
+      "v1.1.0": "新增 MoviePilot V3 仪表板、移动端桌面小组件、声明式通知类型及管理员级 AI Agent 工具。",
+      "v1.0.1": "为验证码错误页补齐移动端 viewport 与居中排版样式，加固导入边界校验。",
+      "v1.0.0": "新增 MoviePilot V3 专用实现：迁移至 app.sdk 公开接口与统一媒体身份解析，支持多存储实例本地校验并跳过音乐入库事件。"
+    },
+    "plugin_readme": "https://raw.githubusercontent.com/jxxghp/MoviePilot-Plugins/main/plugins.v3/subtitleagentbridge/README.md",
+    "release": true
   }
 }
